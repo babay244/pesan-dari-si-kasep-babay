@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Kamu 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Comic Sans MS", cursive;
+  background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+  text-align: center;
+  color: #ff4da6;
+}
+
+h1 {
+  margin-top: 50px;
+  font-size: 42px;
+}
+
+#text {
+  font-size: 18px;
+  width: 80%;
+  margin: 20px auto;
+  color: #333;
+  border-right: 2px solid #ff4da6;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  line-height: 1.6;
+}
+
+.btn {
+  margin: 15px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.yes {
+  background: #ff4da6;
+  color: white;
+}
+
+.no {
+  background: #ccc;
+}
+
+/* love & star */
+.heart, .star {
+  position: absolute;
+  top: -50px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hai Kamu 💖</h1>
+
+<div id="text"></div>
+
+<br>
+
+<button class="btn yes" onclick="yes()">Iyaa Mau 💕</button>
+<button class="btn no" id="noBtn" onclick="no()">Mikir Dulu 🙈</button>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// LONG ROMANTIC TEXT
+const msg = 
+"hai kamu... 💖\n\n" +
+"aku gak tau harus mulai dari mana, tapi aku mau jujur sama kamu...\n\n" +
+"sejak kamu hadir di hidup aku, semuanya jadi beda.\n" +
+"hari-hari yang dulu biasa aja sekarang jadi lebih berwarna cuma karena ada kamu.\n\n" +
+"aku sering senyum sendiri kalau lagi inget kamu, bahkan hal kecil dari kamu aja bisa bikin aku seneng banget.\n\n" +
+"aku gak tau kamu ngerasain hal yang sama atau enggak, tapi aku cuma pengen kamu tau...\n\n" +
+"aku nyaman banget sama kamu.\n" +
+"aku suka cara kamu ngobrol, cara kamu bercanda, bahkan cara kamu jadi diri kamu sendiri.\n\n" +
+"jujur, aku mulai sayang sama kamu.\n\n" +
+"jadi aku gak mau cuma jadi orang yang cuma lihat kamu dari jauh...\n\n" +
+"aku pengen lebih dari itu.\n\n" +
+"aku pengen bisa ada di samping kamu, nemenin kamu, bikin kamu senyum tiap hari.\n\n" +
+"dan sekarang aku cuma mau bilang satu hal...\n\n" +
+"kamu mau gak jadi pacar aku? 🥺💖";
+
+let i = 0;
+
+function typing() {
+  if (i < msg.length) {
+    document.getElementById("text").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(typing, 40);
+  }
+}
+typing();
+
+// music
+const music = document.getElementById("music");
+window.onload = () => {
+  music.play().catch(()=>{});
+};
+
+// YES response
+function yes() {
+  document.body.innerHTML = `
+    <h1>YEAYYY 🥹💖</h1>
+    <h2>Mulai sekarang kamu resmi jadi orang paling spesial 💕</h2>
+  `;
+  startRain(["💖","💕","💗","✨","🌸","🧸"]);
+}
+
+// NO runaway button
+function no() {
+  const btn = document.getElementById("noBtn");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random()*80 + "vw";
+  btn.style.top = Math.random()*80 + "vh";
+}
+
+// rain effect
+function startRain(items) {
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.innerHTML = items[Math.floor(Math.random()*items.length)];
+    el.classList.add("heart");
+    el.style.left = Math.random()*100 + "vw";
+    el.style.fontSize = (18 + Math.random()*25) + "px";
+    el.style.animationDuration = (2 + Math.random()*3) + "s";
+    document.body.appendChild(el);
+
+    setTimeout(()=>el.remove(), 5000);
+  }, 200);
+}
+
+// stars
+setInterval(() => {
+  const star
+  ssstik.io_1783363422768.mp3
